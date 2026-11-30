@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write an Essay — Folio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/editor.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link">
+        <span class="brand-mark">F</span>
+        <span>Folio</span>
+      </a>
+
+      <div class="editor-header-meta">
+        <span id="word-count-display">0 words · 1 min read</span>
+        <span class="meta-dot">&middot;</span>
+        <span id="draft-status" class="draft-status">Draft</span>
+      </div>
+
+      <div class="editor-actions">
+        <div class="mode-toggle" role="tablist" aria-label="Editor mode">
+          <button type="button" id="mode-write-btn" class="active" role="tab" aria-selected="true">Write</button>
+          <button type="button" id="mode-preview-btn" role="tab" aria-selected="false">Preview</button>
+        </div>
+        <button type="button" id="publish-btn" class="btn-primary">Publish</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="editor-canvas">
+    <!-- Write Mode -->
+    <section id="write-pane">
+      <div class="meta-inputs">
+        <div class="author-pill-row">
+          <span>By</span>
+          <input
+            type="text"
+            id="author-input"
+            class="author-pill-input"
+            placeholder="Your name"
+            maxlength="80"
+          />
+        </div>
+
+        <textarea
+          id="title-input"
+          class="title-input"
+          rows="1"
+          placeholder="Essay title"
+          maxlength="200"
+        ></textarea>
+
+        <textarea
+          id="subtitle-input"
+          class="subtitle-input"
+          rows="1"
+          placeholder="A concise subtitle or opening thesis…"
+          maxlength="320"
+        ></textarea>
+      </div>
+
+      <div id="blocks-container" class="blocks-container"></div>
+
+      <div class="footer-box">
+        <label for="footer-input" class="footer-label">Colophon / Author Sign-Off (Optional)</label>
+        <textarea
+          id="footer-input"
+          class="footer-input"
+          placeholder="Add an author note, acknowledgments, or sign-off…"
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <div id="editor-error" class="editor-error-banner hidden" role="alert"></div>
+    </section>
+
+    <!-- Preview Mode -->
+    <article id="preview-pane" class="article-view hidden"></article>
+  </main>
+
+  <!-- Floating Slash Command Menu -->
+  <div id="slash-menu" class="slash-menu hidden" role="listbox" aria-label="Insert block"></div>
+
+  <script type="module" src="/js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio — Editorial Essays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/index.html" class="brand-link" id="brand-home">
+        <span class="brand-mark">F</span>
+        <span>Folio</span>
+      </a>
+
+      <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="semantic-search-input"
+          class="search-input"
+          placeholder="Search by concept, e.g. 'quiet software design'…"
+          autocomplete="off"
+          aria-label="Semantic search essays"
+        />
+        <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search">
+          &times;
+        </button>
+      </div>
+
+      <a href="/write.html" class="btn-primary">Write an Essay</a>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Home Feed View -->
+    <section id="feed-view">
+      <div class="feed-header">
+        <div class="feed-kicker">Essays &amp; Field Notes</div>
+        <h1 class="feed-title">Thoughtful writing on craft, systems, and human-scale software.</h1>
+        <p class="feed-subtitle">
+          Explore long-form essays by idea, not just keyword. Search naturally above or read the latest dispatches below.
+        </p>
+      </div>
+
+      <div id="search-status-bar" class="search-status-bar hidden">
+        <span id="search-status-text"></span>
+        <button type="button" id="reset-feed-btn" class="btn-ghost">Show all essays</button>
+      </div>
+
+      <div id="posts-grid" class="posts-grid"></div>
+
+      <div id="feed-state" class="state-panel hidden"></div>
+    </section>
+
+    <!-- Full Article Reading View -->
+    <article id="article-view" class="article-view hidden">
+      <a href="#/" class="article-back" id="article-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to all essays
+      </a>
+
+      <div id="article-content"></div>
+    </article>
+  </main>
+
+  <script type="module" src="/js/feed.js"></script>
+</body>
+</html>

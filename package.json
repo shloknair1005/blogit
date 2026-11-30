@@ -1,0 +1,12 @@
+{
+  "name": "editorial-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anthropic-inspired editorial blog with semantic search (pgvector + Gemini) and raw behavioral telemetry.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
